@@ -208,3 +208,48 @@
       "Che la salute e l'energia ti accompagnino in ogni piano.",
       "Presto riuscirai a realizzare un desiderio rimasto nel cassetto.",
       "Che tu sappia apprezzare anche i progressi piccoli.",
+Una bella coincidenza ti ricorderà che sei sulla strada giusta.
+Che i tuoi sogni restino concreti abbastanza da potersi avverare.
+Presto brinderai a qualcosa che oggi sembra ancora lontano.
+Che la gentilezza che usi con gli altri torni sempre anche a te.
+Oggi basta fare bene una cosa sola per rendere la giornata piena.
+Che i dubbi di stamattina si sciolgano prima di sera.
+Una lettura o un film casuale ti lascerà un'ottima idea.
+Che tu possa viaggiare leggero, dentro e fuori.
+Presto troverai il ritmo giusto per fare tutto senza affanno.
+Che ogni promessa importante che fai a te stesso venga mantenuta.
+Un piccolo premio alla fine della giornata te lo sei guadagnato.
+Che la tua costanza dia frutti visibili molto presto.
+Oggi è il giorno giusto per sistemare un dettaglio rimasto in sospeso.
+Che intorno a te ci siano sempre rispetto e sincerità.
+Presto sentirai di aver voltato pagina nel modo migliore.
+Che la mente resti lucida e il cuore resti leggero.
+Una bella notizia arriverà quando ormai non ci stavi pensando.
+Che tu possa festeggiare spesso anche senza grandi occasioni.
+Oggi la pazienza ti farà ottenere più della fretta.
+Che il tuo spazio sia sempre un posto in cui stai bene.
+Presto avrai modo di restituire un sorriso che ti ha fatto bene.
+Che le scelte di quest'anno ti rendano più libero.
+Un passo deciso vale più di dieci ripensamenti.
+Che la fortuna ti accompagni nelle piccole prove di ogni giorno.
+Presto scoprirai di essere più pronto di quanto pensavi.
+Che il tempo ti dia ragione su una scelta coraggiosa.
+Oggi lasciati sorprendere senza voler prevedere tutto.
+Che i legami veri diventino ancora più solidi.
+Una giornata semplice, ben vissuta, vale più di mille programmi.
+Che tu possa chiudere la sera soddisfatto di come è andata.
+Presto qualcosa di nuovo accenderà una bella curiosità.
+Che ogni mese ti porti almeno un ricordo da tenere stretto.
+Tutto il meglio che ti auguri possa arrivare al momento giusto.`.trim().split("\n");
+const params = new URLSearchParams(window.location.search);
+const frameNum = Math.max(1, parseInt(params.get("f"), 10) || 1);
+const offset = (frameNum - 1) * 17;
+const now = new Date();
+const dayKey = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+const index = (dayKey + offset) % slips.length;
+document.getElementById("date").textContent = now.toLocaleDateString("it-IT", {
+day: "numeric",
+month: "long"
+});
+document.getElementById("wish").textContent = slips[index];
+document.getElementById("num").textContent = Biglietto ${String(index + 1).padStart(3, "0")};
