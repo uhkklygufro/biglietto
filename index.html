@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Il biglietto di oggi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #efeae0;
+      color: #2f2a24;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .box {
+      width: min(360px, 100%);
+      padding: 18px;
+      background: #7c5c43;
+      border-radius: 6px;
+      box-shadow: 0 18px 40px rgba(47, 42, 36, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.14);
+    }
+    .slip {
+      background-color: #fbf8f1;
+      border: 1px solid #dfd6c5;
+      padding: 34px 26px 26px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(47, 42, 36, 0.14);
+      background-image:
+        linear-gradient(
+          to bottom,
+          transparent 49.4%,
+          rgba(124, 92, 67, 0.1) 50%,
+          transparent 50.6%
+        ),
+        url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+      animation: unfold 0.55s ease-out;
+    }
+    @keyframes unfold {
+      from { opacity: 0; transform: scaleY(0.72); }
+      to { opacity: 1; transform: scaleY(1); }
+    }
+    .meta {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8a7e6e;
+      margin-bottom: 22px;
+    }
+    .wish {
+      font-size: 21px;
+      line-height: 1.5;
+      min-height: 3.2em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bottom {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a39684;
+    }
+    .stamp {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #9b453c, #7b2f28 72%, #63231d);
+      color: #f6ebe4;
+      display: grid;
+      place-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      transform: rotate(-6deg);
+      box-shadow:
+        inset 0 0 0 2px rgba(246, 235, 228, 0.28),
+        0 2px 5px rgba(47, 42, 36, 0.22);
+    }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <article class="slip">
+      <div class="meta" id="date"></div>
+      <p class="wish" id="wish"></p>
+      <div class="bottom">
+        <div class="footer" id="num"></div>
+        <div class="stamp" aria-hidden="true">2026</div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const slips = [
+      "Che oggi ti riesca bene almeno una cosa che rimandi da giorni.",
+      "Buona fortuna per una scelta che stai per fare.",
+      "Che tu possa trovare tempo per una cosa che ti piace davvero.",
+      "Una bella sorpresa è più vicina di quanto pensi.",
+      "Fidati del primo istinto: stavolta ci ha preso.",
+      "Che la settimana ti porti una notizia che aspettavi.",
+      "Qualcuno si ricorderà di un favore che hai fatto tempo fa.",
+      "È un buon giorno per iniziare quel progetto lasciato fermo.",
+      "Che tu abbia intorno persone con cui si sta bene senza sforzo.",
+      "Quello che sembra un intoppo si rivelerà una fortuna.",
+      "Che il prossimo viaggio ti porti esattamente dove ti serve.",
+      "Una porta che credevi chiusa si riaprirà presto.",
+      "Che oggi nessuno ti metta fretta.",
+      "Arriva un'occasione piccola ma giusta: non lasciarla passare.",
+      "Che tu riesca a goderti il risultato di tutto l'impegno recente.",
+      "Un incontro casuale ti lascerà di buon umore.",
+      "Che il nuovo anno ti tolga un peso e ti porti leggerezza.",
+      "Hai già tutto quello che ti serve per fare il prossimo passo.",
+      "Che a tavola non manchino mai risate e buona compagnia.",
+      "Una decisione presa con calma darà ottimi frutti.",
+      "Che la curiosità ti porti sempre in posti interessanti.",
+      "Presto avrai un ottimo motivo per brindare.",
+      "Che i giorni storti passino in fretta e quelli belli durino di più.",
+      "Buona strada, qualunque direzione tu scelga.",
+      "Che tu riceva presto un grazie sincero che non ti aspettavi.",
+      "Le cose migliori arrivano quando smetti di forzarle.",
+      "Che il lavoro di questi mesi ti ripaghi più del previsto.",
+      "Oggi è la giornata giusta per dire di sì a un invito.",
+      "Che tu possa dormire bene e svegliarti con la testa leggera.",
+      "Qualcosa che sembrava complicato diventerà semplice all'improvviso.",
+      "Che non ti manchi mai il coraggio di cambiare idea.",
+      "Un'idea avuta per caso si rivelerà quella vincente.",
+      "Che i tuoi piani per il weekend vadano meglio di come li hai pensati.",
+      "Presto ritroverai l'entusiasmo per qualcosa che avevi messo da parte.",
+      "Che ogni partenza sia emozionante e ogni ritorno sia sereno.",
+      "Una parola detta al momento giusto risolverà una vecchia questione.",
+      "Che tu sappia riconoscere le giornate fortunate mentre le vivi.",
+      "Quello che stai costruendo piano piano durerà a lungo.",
+      "Che ti capiti presto una risata di quelle che fanno bene.",
+      "Non serve avere tutto chiaro oggi: basta il prossimo passo.",
+      "Che la fortuna ti trovi preparato quando busserà alla porta.",
+      "Un piccolo cambiamento in casa o in camera ti darà nuova energia.",
+      "Che tu possa imparare qualcosa di nuovo che ti appassiona davvero.",
+      "Le attese lunghe, stavolta, saranno ripagate come si deve.",
+      "Che il telefono ti porti solo messaggi piacevoli oggi.",
+      "Scegli la strada più semplice: oggi è anche la migliore.",
+      "Che non ti manchino mai motivi per essere fiero di te.",
+      "Presto scoprirai un posto nuovo che diventerà uno dei tuoi preferiti.",
+      "Che le feste ti lascino riposato e con la voglia di ripartire.",
+      "Un consiglio ascoltato per caso ti farà risparmiare tempo e fatica.",
+      "Che tu abbia sempre qualcuno a cui raccontare com'è andata la giornata.",
+      "Anche una giornata partita storta può finire molto bene.",
+      "Che i desideri tenuti per te trovino il modo di avverarsi.",
+      "Fai spazio alle novità: qualcosa di bello sta cercando posto.",
+      "Che la pazienza di questi giorni ti porti esattamente dove vuoi.",
+      "Oggi meritati una pausa vera, senza sensi di colpa.",
+      "Che i ricordi di quest'anno siano migliori di quelli dell'anno scorso.",
+      "Qualcuno pensa a te con più stima di quanto immagini.",
+      "Che tu riesca a tenere vicino ciò che conta e lasciare andare il resto.",
+      "Buon vento per tutto quello che verrà nei prossimi mesi.",
+      "Che oggi ti capiti almeno un piccolo colpo di fortuna.",
+      "Una telefonata inattesa ti farà cambiare umore in meglio.",
+      "Che i tuoi sforzi silenziosi vengano notati presto.",
+      "Presto avrai modo di festeggiare un traguardo meritato.",
+      "Che la giornata scorra liscia dal primo all'ultimo minuto.",
+      "Qualcosa che aspetti da tempo sta finalmente prendendo forma.",
+      "Che tu possa scegliere sempre con serenità e senza rimpianti.",
+      "Un piccolo rischio calcolato ti porterà lontano.",
+      "Che non ti manchino mai la voglia di provare e la calma per aspettare.",
+      "Oggi troverai una soluzione più furba del previsto.",
+      "Che le persone giuste incrocino la tua strada al momento giusto.",
+      "Presto chiuderai una questione che ti pesava da mesi.",
+      "Che il tempo libero di questa settimana sia davvero tuo.",
+      "Una buona abitudine iniziata oggi ti accompagnerà a lungo.",
+      "Che tu possa guardare indietro a questo periodo con un sorriso.",
+      "Arriva una risposta chiara che ti toglierà ogni dubbio.",
+      "Che la fortuna ti dia una mano proprio dove serve di più.",
+      "Oggi vale la pena fare un tentativo in più.",
+      "Che ogni fatica di oggi lasci spazio a una bella soddisfazione.",
+      "Presto riceverai una proposta che vale la pena ascoltare.",
+      "Che tu abbia sempre voglia di scoprire cosa c'è dietro l'angolo.",
+      "Una vecchia amicizia tornerà a farsi sentire nel modo migliore.",
+      "Che i prossimi mesi ti sorprendano in positivo.",
+      "Non sottovalutare una piccola idea nata stamattina.",
+      "Che tu possa trovare equilibrio tra impegni e riposo.",
+      "Qualcosa di perso o dimenticato tornerà al suo posto.",
+      "Che le tue parole trovino sempre chi sa ascoltarle davvero.",
+      "Presto si aprirà una possibilità a cui non avevi ancora pensato.",
+      "Che il buonumore di oggi duri anche domani.",
+      "Concediti fiducia: stai andando meglio di quanto credi.",
+      "Che la prossima stagione ti porti aria nuova e belle occasioni.",
+      "Un gesto semplice fatto oggi tornerà indietro moltiplicato.",
+      "Che tu riesca a mettere ordine dove c'era un po' di confusione.",
+      "Presto avrai una conferma che cercavi da tempo.",
+      "Che ogni giorno ti regali almeno una ragione per essere contento.",
+      "Oggi è un buon momento per lasciare andare una preoccupazione inutile.",
+      "Che i tuoi progetti trovino alleati seri e affidabili.",
+      "Una deviazione imprevista ti farà scoprire qualcosa di meglio.",
+      "Che la salute e l'energia ti accompagnino in ogni piano.",
+      "Presto riuscirai a realizzare un desiderio rimasto nel cassetto.",
+      "Che tu sappia apprezzare anche i progressi piccoli.",
